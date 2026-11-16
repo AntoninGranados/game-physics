@@ -45,7 +45,7 @@ void Scene1::OneStepMidpoint(MassPoint &point0, MassPoint &point1, Spring spring
 
     // Computing acceleration for the half step
     distance = glm::distance(pos0_, pos1_);
-    direction = (point1.position - point0.position)/distance;
+    direction = (pos1_ - pos0_)/distance;
     f1 = SpringForce(spring, distance, direction);
     f0 = -f1;
     a0 = PFD(point0.mass, f0);

@@ -54,17 +54,19 @@ void Scene4::init() {
         bigMass,
         glm::vec3(0),
         glm::vec3(0),
-        glm::vec3(0)
+        glm::vec3(0),
+        true
     };
     massPoints.push_back(x0);
 
-    for(int i=1; i<10; i++) {
+    for(int i=1; i<nb; i++) {
         glm::vec3 position = glm::vec3((dis(gen)-0.5)*4.f, (dis(gen)-0.5)*4.f, (dis(gen)-0.5)*4.f);
         MassPoint x = MassPoint{
             mass,
             position,
             glm::vec3(0),
-            glm::vec3(0)
+            glm::vec3(0),
+            false
         };
         massPoints.push_back(x);
         springs.push_back(OtherSpring{
@@ -73,16 +75,27 @@ void Scene4::init() {
             0,
             i
         });
+        if(i>=2) {
+            springs.push_back(OtherSpring{
+                stiffness/10.f,
+                2.f*restLength,
+                i-1,
+                i
+            });
+        }
     }
+    springs.push_back(OtherSpring{
+        stiffness/10.f,
+        2.f*restLength,
+        std::size(massPoints)-1,
+        1
+    });
 }
 
 
 void Scene4::Forces(std::vector<MassPoint> &pointsList) {
     GravityForce(pointsList);
     SpringForces(pointsList);
-
-    // If the mass in the center is fixed (other ways to do to avoid computation)
-    pointsList[0].acceleration = glm::vec3(0);
 }
 
 
@@ -95,11 +108,15 @@ void Scene4::SpringForces(std::vector<MassPoint> &pointsList) {
     
         glm::vec3 f2 = spring.stiffness * (spring.restLength-distance) * direction;
         glm::vec3 f1 = -f2;
-        glm::vec3 a1 = f1/point1.mass;
-        glm::vec3 a2 = f2/point2.mass;
 
-        pointsList[spring.ind1].acceleration += a1;
-        pointsList[spring.ind2].acceleration += a2;
+        if(!point1.fixed) {
+            glm::vec3 a1 = f1/point1.mass;
+            pointsList[spring.ind1].acceleration += a1;
+        }
+        if(!point2.fixed) {
+            glm::vec3 a2 = f2/point2.mass;
+            pointsList[spring.ind2].acceleration += a2;
+        }
     }
 }
 
@@ -107,7 +124,9 @@ void Scene4::SpringForces(std::vector<MassPoint> &pointsList) {
 void Scene4::GravityForce(std::vector<MassPoint> &pointsList) {
     glm::vec3 gravityAccel = glm::vec3(0, 0, -9.81f);
     for (auto& point : pointsList){
-        point.acceleration += gravityAccel;
+        if(!point.fixed) {
+            point.acceleration += gravityAccel;
+        }
     }
 }
 
@@ -156,20 +175,20 @@ void Scene4::OneStepMidpoint() {
 void Scene4::CheckCollisionFloor() {
     // Only works for the floor, general planes need another method (with surface normal)
     for(auto &point : massPoints) {
-        if(point.position.z - radius <= floorHeight) {
+        if(!point.fixed && point.position.z - radius <= floorHeight) {
             point.position.z = floorHeight + radius;
         }
     }
 }
 
 void Scene4::CheckCollisionParticles() {
-    for(int i=0; i<10; i++) {
+    for(int i=0; i<std::size(massPoints); i++) {
         MassPoint pointi = massPoints[i];
-        for(int j=1; j<10; j++) {
+        for(int j=0; j<std::size(massPoints); j++) {
             if(i!=j) {
                 MassPoint pointj = massPoints[j];
                 float distance = glm::distance(pointi.position, pointj.position);
-                if(distance < 2.f*radius) {
+                if(!pointj.fixed && distance < 2.f*radius) {
                     glm::vec3 direction = (pointj.position - pointi.position)/distance;   // from x1 to x2 
                     massPoints[j].position += (2.f*radius - distance) * direction;
                 }

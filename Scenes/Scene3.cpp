@@ -26,7 +26,7 @@ void Scene3::simulateStep() {
 
     // Computing acceleration for the half step
     distance = glm::distance(pos0_, pos1_);
-    direction = (x1.position - x0.position)/distance;
+    direction = (pos1_ - pos0_)/distance;
     f1 = SpringForce(s, distance, direction);
     f0 = -f1;
     a0 = PFD(x0.mass, f0);

@@ -9,13 +9,15 @@ class Scene2 : public Scene
         10.f,
         glm::vec3(0),
         glm::vec3(-1,0,0),
-        glm::vec3(0)
+        glm::vec3(0),
+        false
     };
     MassPoint x1 = MassPoint{
         10.f,
         glm::vec3(0,2,0),
         glm::vec3(1,0,0),
-        glm::vec3(0)
+        glm::vec3(0),
+        false
     };
     Spring s = Spring{
         40.f,

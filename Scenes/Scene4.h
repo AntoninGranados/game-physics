@@ -23,11 +23,14 @@ class Scene4 : public Scene
     // Characteristics of the springs and the mass points
     float mass = 10.f;
     float bigMass = 10000.f;
-    float stiffness = 80.f;
+    float stiffness = 100.f;
     float restLength = 1.f;
 
     // Size of the particles
     float radius = 0.1f;
+
+    // Number of mass points
+    int nb = 20;
 
     // List of mass points in the scene
     std::vector<MassPoint> massPoints;
