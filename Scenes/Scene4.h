@@ -63,5 +63,6 @@ class Scene4 : public Scene
     void OneStepMidpoint();
 
     void CheckCollisionFloor();
+    void CheckCollisionParticles();
 
 };

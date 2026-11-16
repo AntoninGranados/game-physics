@@ -17,17 +17,16 @@ void Scene4::onDraw(Renderer &renderer) {
 
 void Scene4::simulateStep() {
     if(method == 0) {
-        //timeStep = 0.005f;  // For UI debugging
         OneStepEuler();
     }
 
     else if(method==1) {
-        //timeStep = 0.1f;
         OneStepMidpoint();
     }
 
     // Check collisions
     CheckCollisionFloor();
+    CheckCollisionParticles();
 }
 
 void Scene4::onGUI() {
@@ -159,6 +158,22 @@ void Scene4::CheckCollisionFloor() {
     for(auto &point : massPoints) {
         if(point.position.z - radius <= floorHeight) {
             point.position.z = floorHeight + radius;
+        }
+    }
+}
+
+void Scene4::CheckCollisionParticles() {
+    for(int i=0; i<10; i++) {
+        MassPoint pointi = massPoints[i];
+        for(int j=1; j<10; j++) {
+            if(i!=j) {
+                MassPoint pointj = massPoints[j];
+                float distance = glm::distance(pointi.position, pointj.position);
+                if(distance < 2.f*radius) {
+                    glm::vec3 direction = (pointj.position - pointi.position)/distance;   // from x1 to x2 
+                    massPoints[j].position += (2.f*radius - distance) * direction;
+                }
+            }
         }
     }
 }
