@@ -1,71 +1,38 @@
 #include "Scene.h"
 #include <glm/gtx/quaternion.hpp>
 #include <random>
-
-struct OtherSpring{
-    float stiffness;
-    float restLength;
-    int ind1;
-    int ind2;
-};
-
-struct Plane{
-    glm::vec3 position;
-    glm::vec3 rotationAngles;   // Pitch, roll, yaw
-    glm::vec4 color;
-};
     
 
 class Scene4 : public Scene
 {
-    float timeStep = 0.005f;
+    float timeStep = 0.01f;
+    float c = 0.f;
+    float addForce = 10.f;
 
-    // Characteristics of the springs and the mass points
-    float mass = 10.f;
-    float bigMass = 10000.f;
-    float stiffness = 100.f;
-    float restLength = 1.f;
+    // Rigid bodies
+    int nb = 4;
+    std::vector<RigidBody> boxes;
 
-    // Size of the particles
-    float radius = 0.1f;
-
-    // Number of mass points
-    int nb = 20;
-
-    // List of mass points in the scene
-    std::vector<MassPoint> massPoints;
-    // List of springs in the scene
-    std::vector<OtherSpring> springs;
+    // Initial values
+    glm::vec3 dim = glm::vec3(1.f, 1.f, 1.f);
+    float mass = 2.f;
+    glm::quat initRot = glm::normalize(glm::quat(1.f/sqrt(2.f), 1.f/sqrt(2.f), 0.f, 1.f/sqrt(2.f)));
+    glm::vec3 linVel = glm::vec3(0.f);
+    glm::vec3 angVel = glm::vec3(0.f);
 
     // Floor
     float floorHeight = -2.5f;
     float scale = 10.f;
-    Plane floor = Plane{
-        glm::vec3(0,0,floorHeight),
-        glm::vec3(0,0,0),
-        glm::vec4(0.9, 0.9, 0.9,0.7)
+    Body floor = Body{
+        glm::vec3(0.f,0.f, floorHeight-scale/2.f),
+        glm::vec3(scale),
+        glm::quat(1.f, 0.f, 0.f, 0.f),
     };
 
-    // Which method is used (0=Euler, 1=Midpoint, 2=Leap-Frog)
-    int method = 0;
-
+    virtual void init() override;
     virtual void onDraw(Renderer &renderer) override;
     virtual void simulateStep() override;
     virtual void onGUI() override;
-    virtual void init() override;
 
-    // Update acceleration for every forces
-    void Forces(std::vector<MassPoint> &pointsList);
-
-    // SpringForces computes all the forces concerning springs and adds it to the acceleration of every concerned points
-    void SpringForces(std::vector<MassPoint> &pointsList);
-    
-    void GravityForce(std::vector<MassPoint> &pointsist);
-    
-    void OneStepEuler();
-    void OneStepMidpoint();
-
-    void CheckCollisionFloor();
-    void CheckCollisionParticles();
-
+    Force GravityForce(RigidBody rb);
 };

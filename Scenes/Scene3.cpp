@@ -2,55 +2,50 @@
 #include <glm/gtx/quaternion.hpp>
 #include <imgui.h>
 
+void Scene3::init() {
+    // Initialize values of the rigid body
+    // Box1
+    box1.center = glm::vec3(2.f, 0.f, 0.f);
+    box1.dimensions = glm::vec3(1.f, 1.f, 1.f);
+    box1.mass = 2.f;
+    box1.rotation = glm::normalize(glm::quat(1.f, 0.f, 0.f, 0.f));
+    box1.inertiaTensor = initializeInertia(box1.mass, box1.dimensions.x, box1.dimensions.z, box1.dimensions.y);    
+    box1.linearVel = glm::vec3(-1.f, 0.f, 0.f);
+    box1.angularVel = glm::vec3(0.f);
+    initializeL(box1);
+    box1.forces = std::vector<Force>();
+
+    // Box2
+    float pi=3.1415f;
+    box2.center = glm::vec3(-2.f, 0.f, 0.f);
+    box2.dimensions = glm::vec3(1.f, 1.f, 1.f);
+    box2.mass = 2.f;
+    box2.rotation = glm::normalize(glm::quat(cos(pi/8.f), 0.f, 0.f, sin(pi/8.f))+glm::quat(cos(pi/8.f), 0.f, sin(pi/8.f), 0.f));
+    box2.inertiaTensor = initializeInertia(box2.mass, box2.dimensions.x, box2.dimensions.z, box2.dimensions.y);    
+    box2.linearVel = glm::vec3(1.f, 0.f, 0.f);
+    box2.angularVel = glm::vec3(0.f);
+    initializeL(box2);
+    box2.forces = std::vector<Force>();
+}
+
 void Scene3::onDraw(Renderer &renderer) {
-    renderer.drawSphere(x0.position, 0.1f, glm::vec4(0.8,0.4,0,0.9), 1);
-    renderer.drawSphere(x1.position, 0.1f, glm::vec4(0.8,0.4,0,0.9), 1);
-    renderer.drawLine(x0.position, x1.position, glm::vec3(1,0,0));
+    renderer.drawCube(box1.center, box1.rotation, box1.dimensions, glm::vec4(1,0,0,1));  
+    renderer.drawCube(box2.center, box2.rotation, box2.dimensions, glm::vec4(0,0,1,1));  
 }
 
 void Scene3::simulateStep() {
-    float distance = glm::distance(x0.position, x1.position);
-    glm::vec3 direction = (x1.position - x0.position)/distance;   // from x0 to x1 
+    collisionSimulation(box1, box2);
     
-    // Intermediate half step
-    glm::vec3 f1 = SpringForce(s, distance, direction);
-    glm::vec3 f0 = -f1;
-    glm::vec3 a0 = PFD(x0.mass, f0);
-    glm::vec3 a1 = PFD(x1.mass, f1);
+    // Reinitialize so that we don't add forces indefinitely
+    box1.forces.clear();
 
-    glm::vec3 pos0_ = x0.position + (timeStep/2)*x0.velocity;
-    glm::vec3 vel0_ = x0.velocity + (timeStep/2)*a0;
-
-    glm::vec3 pos1_ = x1.position + (timeStep/2)*x1.velocity;
-    glm::vec3 vel1_ = x1.velocity + (timeStep/2)*a1;
-
-    // Computing acceleration for the half step
-    distance = glm::distance(pos0_, pos1_);
-    direction = (pos1_ - pos0_)/distance;
-    f1 = SpringForce(s, distance, direction);
-    f0 = -f1;
-    a0 = PFD(x0.mass, f0);
-    a1 = PFD(x1.mass, f1);
-
-    // Position after full step
-    x0.position = x0.position + timeStep*vel0_;
-    x1.position = x1.position + timeStep*vel1_;
-
-    // Velocity after full step
-    x0.velocity = x0.velocity + timeStep*a0;
-    x1.velocity = x1.velocity + timeStep*a1;
+    rigidBodySimulation(box1, timeStep);
+    rigidBodySimulation(box2, timeStep);
 }
 
 void Scene3::onGUI(){
-    ImGui::SliderFloat("Time Step", &timeStep, 0.f, 0.05f);
+    ImGui::SliderFloat("Time Step", &timeStep, 0.f, 0.5f);
+    ImGui::SliderFloat("Coefficient of restitution", &c, 0.f, 1.f);
 }
 
 
-
-glm::vec3 Scene3::SpringForce(Spring spring, float l, glm::vec3 direction) {
-    return spring.stiffness * (spring.restLength-l) * direction;
-}
-
-glm::vec3 Scene3::PFD(float m, glm::vec3 F) {
-    return F / m;
-}

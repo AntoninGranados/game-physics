@@ -4,30 +4,9 @@
 
 class Scene1 : public Scene
 {
-    float timeStep = 0.1f;
+    float step = 2.f;
 
-    MassPoint x0 = MassPoint{
-        10.f,
-        glm::vec3(0),
-        glm::vec3(-1,0,0),
-        glm::vec3(0),
-        false
-    };
-    MassPoint x1 = MassPoint{
-        10.f,
-        glm::vec3(0,2,0),
-        glm::vec3(1,0,0),
-        glm::vec3(0),
-        false
-    };
-    Spring s = Spring{
-        40.f,
-        1.f
-    };
-
-    glm::vec3 SpringForce(Spring spring, float currentLength, glm::vec3 direction);
-    glm::vec3 PFD(float mass, glm::vec3 force);
-    void OneStepEuler(MassPoint &massPoint1, MassPoint &massPoint2, Spring spring);
-    void OneStepMidpoint(MassPoint &massPoint1, MassPoint & massPoint2, Spring spring);
+    RigidBody box;
+    
     virtual void init() override;
 };

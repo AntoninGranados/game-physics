@@ -1,7 +1,6 @@
 #include "Scene.h"
 #include <map>
 
-#include "Scene0.h"
 #include "Scene1.h"
 #include "Scene2.h"
 #include "Scene3.h"
@@ -17,10 +16,9 @@ SceneCreator creator()
 }
 
 std::map<std::string, SceneCreator> scenesCreators = {
-    {"Demo Scene", creator<Scene0>()},
-    {"Single Step", creator<Scene1>()},
-    {"Euler Simulation", creator<Scene2>()},
-    {"Midpoint Simulation", creator<Scene3>()},
-    {"Complex Simulation", creator<Scene4>()},
+    {"Single step", creator<Scene1>()},
+    {"Simulation", creator<Scene2>()},
+    {"Collision", creator<Scene3>()},
+    {"Complex simulation", creator<Scene4>()}
     // add more Scene types here
 };
