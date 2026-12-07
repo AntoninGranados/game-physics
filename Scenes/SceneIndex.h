@@ -18,6 +18,13 @@
 #include "exercice_1/Scene4.h"
 #endif // EXERCICE_1
 
+#ifdef EXERCICE_2
+#include "exercice_2/Scene1.h"
+#include "exercice_2/Scene2.h"
+#include "exercice_2/Scene3.h"
+#include "exercice_2/Scene4.h"
+#endif // EXERCICE_2
+
 using SceneCreator = std::function<std::unique_ptr<Scene>()>;
 
 template <typename T>
@@ -40,5 +47,12 @@ std::map<std::string, SceneCreator> scenesCreators = {
     {PREFIX(1, 3) "Midpoint Simulation", creator<ex1::Scene3>()},
     {PREFIX(1, 4) "Complex Simulation", creator<ex1::Scene4>()},
 #endif // EXERCICE_1
+
+#ifdef EXERCICE_2
+    {PREFIX(2, 1) "Single Step", creator<ex2::Scene1>()},
+    {PREFIX(2, 2) "Simulation", creator<ex2::Scene2>()},
+    {PREFIX(2, 3) "Collision", creator<ex2::Scene3>()},
+    {PREFIX(2, 4) "Complex Simulation", creator<ex2::Scene4>()},
+#endif // EXERCICE_2
 
 };
