@@ -19,10 +19,10 @@ void RigidBody::applyImpulseAt(glm::vec3 J, glm::vec3 x) {
     L += glm::cross(x, J);
 }
 
-void RigidBody::integrate(float dt) {
-    vel += dt / mass * F; // leap frog
+void RigidBody::integrate(float dt, bool useLeapFrog) {
+    if (useLeapFrog) vel += dt / mass * F; // leap frog
     pos += dt * vel;
-    // vel += dt / mass * F;
+    if (!useLeapFrog) vel += dt / mass * F;
 
     glm::quat omega = glm::quat(0, w.x, w.y, w.z);
     rot += dt * 0.5f * omega * rot;

@@ -26,7 +26,7 @@ public:
 
     void applyForceAt(glm::vec3 F, glm::vec3 x);
     void applyImpulseAt(glm::vec3 J, glm::vec3 x);
-    void integrate(float dt);
+    void integrate(float dt, bool useLeapFrog = false);
 
     std::pair<glm::vec3, glm::vec3> getUdpdateAt(glm::vec3 x0);
 
@@ -35,7 +35,12 @@ public:
     void setLinearVel(glm::vec3 newVel) { vel = newVel; }
 
     const glm::quat getRot() const { return rot; }
-    void setRot(glm::quat newRot) { rot = newRot; }
+    void setRot(glm::quat newRot) {
+        rot = newRot;
+        glm::mat3 R = glm::toMat3(rot);
+        invI = R * invI0 * glm::transpose(R);
+        w = invI * L;
+    }
     void setAngularVel(glm::vec3 newW) { w = newW; }
 
     const float getMass() const { return mass; }

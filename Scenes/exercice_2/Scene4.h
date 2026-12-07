@@ -22,10 +22,12 @@ private:
 
     float dt = 5e-4f;
 
+    bool useLeapFrog = true;
+
     float appTime = 0.0f;
     float simTime = 0.0f;
 
-    float force = 5.0f;
+    float force = 20.0f;
     bool intersectBox(glm::vec3 rayOrigin, glm::vec3 rayDir, const Box& body, glm::vec3& hitPoint);
 
     RigidBody* grabbed = nullptr;

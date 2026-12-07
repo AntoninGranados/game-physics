@@ -116,6 +116,8 @@ void Scene4::onGUI() {
     ImGui::SliderFloat("drag stiffness", &dragStiffness, 0.0f, 200.0f);
     ImGui::SliderFloat("drag damping", &dragDamping, 0.0f, 20.0f);
 
+    ImGui::Checkbox("Use Leap Frog", &useLeapFrog);
+
     ImGui::SeparatorText("Spawn");
     auto randomSpawnPos = []() {
         return glm::vec3(randomFloat(-1.0f, 1.0f), randomFloat(-1.0f, 1.0f), 1.5f);
@@ -160,7 +162,7 @@ void Scene4::simulateStep() {
             for (size_t j = i + 1; j < bodies.size(); ++j)
                 resolveCollision(restitution, friction, *bodies[i], *bodies[j]);
 
-        for (auto& body : bodies) body->integrate(dt);
+        for (auto& body : bodies) body->integrate(dt, useLeapFrog);
 
         simTime += dt;
         iter++;

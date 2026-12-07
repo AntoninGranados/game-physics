@@ -12,13 +12,10 @@ namespace ex2 {
 
 glm::vec3 getMouseDirection(Camera& camera) {
     ImVec2 mouse = ImGui::GetMousePos();
+    ImVec2 display = ImGui::GetIO().DisplaySize;
 
-    float x = 2.0f * mouse.x / camera.width - 1.0f;
-    float y = 1.0f - 2.0f * mouse.y / camera.height;
-
-    // I have sincerely no idea why this is needed (issue with the camera conventions ?)
-    x = x * 2.0f + 1.0f;
-    y = y * 2.0f - 1.0f;
+    float x = 2.0f * mouse.x / display.x - 1.0f;
+    float y = 1.0f - 2.0f * mouse.y / display.y;
 
     float tanHalfFov = glm::tan(glm::radians(camera.fov) * 0.5f);
 

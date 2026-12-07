@@ -9,11 +9,12 @@ namespace ex2 {
 void Scene1::init() {
     box.setPos(glm::vec3(0));
     box.setRot(glm::quat(glm::radians(glm::vec3(0, 0, 90))));
+    glm::vec3 local = glm::inverse(box.getRot()) * (xi_0 - box.getPos());
 
     box.applyForceAt(glm::vec3(1, 1, 0), glm::vec3(0.3, 0.5, 0.25) - box.getPos());
     box.integrate(dt);
 
-    std::tie(xi, vi) = box.getUdpdateAt(xi_0);
+    std::tie(xi, vi) = box.getUdpdateAt(local);
 
     std::cout << "At t = 0:" << std::endl;
     std::cout << "x_i = (" << xi_0.x << ", " << xi_0.y << ", " << xi_0.z << ")" << std::endl;
