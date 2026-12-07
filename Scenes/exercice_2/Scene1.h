@@ -18,11 +18,12 @@ public:
     virtual void simulateStep() override;
 
 private:
-    Box box = Box(2.0, glm::vec3(1.0, 0.6, 0.5));
+    Box box0 = Box(2.0, glm::vec3(1.0, 0.6, 0.5));
+    Box box = box0;
 
     const float dt = 2.0;
 
-    const glm::vec3 xi_0 = glm::vec3(-0.3, -0.5, -0.25);
+    glm::vec3 xi_0 = glm::vec3(-0.3, -0.5, -0.25), vi_0;
     glm::vec3 xi, vi;
 };
 

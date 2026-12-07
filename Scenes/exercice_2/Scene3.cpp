@@ -7,10 +7,19 @@
 namespace ex2 {
 
 void Scene3::init() {
+    /*
     boxA.setPos(glm::vec3(-1,-0.25,-0.25));
     boxA.setLinearVel(glm::vec3( 1, 0, 0));
 
     boxB.setPos(glm::vec3( 1, 0.25, 0.25));
+    boxB.setLinearVel(glm::vec3(-1, 0, 0));
+    */
+
+    boxA.setPos(glm::vec3(-1, 0, 0));
+    boxA.setLinearVel(glm::vec3(1, 0, 0));
+
+    boxB.setPos(glm::vec3(1, 0.2f, 0));
+    boxB.setRot(glm::rotation(glm::normalize(glm::vec3(1)), glm::vec3(1, 0, 0)));
     boxB.setLinearVel(glm::vec3(-1, 0, 0));
 }
 

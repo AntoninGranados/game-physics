@@ -32,6 +32,7 @@ public:
 
     const glm::vec3 getPos() const { return pos; }
     void setPos(glm::vec3 newPos) { pos = newPos; }
+    const glm::vec3 getLinearVel() const { return vel; }
     void setLinearVel(glm::vec3 newVel) { vel = newVel; }
 
     const glm::quat getRot() const { return rot; }
@@ -41,6 +42,7 @@ public:
         invI = R * invI0 * glm::transpose(R);
         w = invI * L;
     }
+    const glm::vec3 getAngularVel() const { return w; }
     void setAngularVel(glm::vec3 newW) { w = newW; }
 
     const float getMass() const { return mass; }

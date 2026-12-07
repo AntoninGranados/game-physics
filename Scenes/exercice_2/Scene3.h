@@ -18,8 +18,10 @@ public:
     virtual void simulateStep() override;
 
 private:
-    Box boxA = Box(1.0, glm::vec3(0.5, 2.0, 0.5));
-    Box boxB = Box(1.0, glm::vec3(0.5, 0.5, 2.0));
+    // Box boxA = Box(1.0, glm::vec3(0.5, 2.0, 0.5));
+    // Box boxB = Box(1.0, glm::vec3(0.5, 0.5, 2.0));
+    Box boxA = Box(1.0, glm::vec3(1.0));
+    Box boxB = Box(1.0, glm::vec3(1.0));
 
     float dt = 0.01f;
 
