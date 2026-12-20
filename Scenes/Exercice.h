@@ -3,3 +3,5 @@
 #define EXERCICE_0
 #define EXERCICE_1
 #define EXERCICE_2
+#define EXERCICE_3
+
