@@ -3,8 +3,6 @@
 
 #include "MassSpringSystem.h"
 
-#include <vector>
-
 class Renderer;
 class Colormap;
 

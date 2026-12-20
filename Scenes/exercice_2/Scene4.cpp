@@ -107,8 +107,8 @@ void Scene4::onDraw(Renderer& renderer) {
 }
 
 void Scene4::onGUI() {
-    ImGui::Text("Right click on a box to \'punch\' it");
-    ImGui::Text("Hold middle click on a box to drag it with an elastic");
+    ImGui::Text("Right click on an object to \'punch\' it");
+    ImGui::Text("Hold middle click on a box to\n drag it with an elastic");
     ImGui::Separator();
 
     ImGui::SliderFloat("dt", &dt, 0.0f, 1.0f, "%.4f", ImGuiSliderFlags_Logarithmic);
@@ -140,7 +140,7 @@ void Scene4::onGUI() {
     ImGui::SliderFloat("friction", &friction, 0.0f, 1.0f);
 
     ImGui::SeparatorText("Scene");
-    ImGui::SliderFloat3("gravite", glm::value_ptr(gravity), -10.0f, 10.0f);
+    ImGui::SliderFloat3("gravity", glm::value_ptr(gravity), -10.0f, 10.0f);
 }
 
 void Scene4::simulateStep() {
