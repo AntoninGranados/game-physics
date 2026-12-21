@@ -17,8 +17,8 @@ SceneCreator creator()
 
 std::map<std::string, SceneCreator> scenesCreators = {
     {"Single step", creator<Scene1>()},
-    {"Simulation", creator<Scene2>()},
-    {"Collision", creator<Scene3>()},
-    {"Complex simulation", creator<Scene4>()}
+    {"Explicit simulation", creator<Scene2>()},
+    {"Implicit simulation", creator<Scene3>()},
+    {"Interactive Simulation", creator<Scene4>()},
     // add more Scene types here
 };

@@ -40,7 +40,22 @@ void Scene0::onDraw(Renderer &renderer) {
 // Creates movement / animation
 void Scene0::simulateStep() {
     // General actions common to every scene
-    Scene::simulateStep();
+    // Timestep, takes framerate into account
+    float realtimeDt = ImGui::GetIO().DeltaTime;
+
+    // Gravity
+    glm::vec3 gravityAccel = glm::vec3(0, 0, -9.81f);
+    for (auto& particle : particles){
+        particle.position += realtimeDt * particle.velocity;
+        particle.lifetime += realtimeDt;
+        particle.velocity += gravityAccel * realtimeDt;
+    }
+
+    // Movement of the particles
+    for (auto& particle : particles){
+        particle.position += 0.01f * particle.velocity;
+        particle.lifetime += 0.01f;
+    }
 
     // Rotation of the cube
     //pitch += pitch_increment;

@@ -4,9 +4,8 @@
 
 class Scene1 : public Scene
 {
-    float step = 2.f;
+    TempField field;
 
-    RigidBody box;
-    
-    virtual void init() override;
+    void init() override;
+    void onDraw(Renderer &renderer) override;
 };

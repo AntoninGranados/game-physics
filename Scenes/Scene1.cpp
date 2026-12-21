@@ -1,38 +1,26 @@
 #include "Scene1.h"
 #include <glm/gtx/quaternion.hpp>
 
-
-
 void Scene1::init() {
-    // Initialize values of the rigid body
-    box.center = glm::vec3(0.f);
-    box.dimensions = glm::vec3(1.f, 0.6f, 0.5f);
-    box.mass = 2.f;
-    box.rotation = glm::quat(1.f/sqrt(2.f), 0.f, 0.f, 1.f/sqrt(2.f));
-    box.inertiaTensor = initializeInertia(box.mass, box.dimensions.x, box.dimensions.z, box.dimensions.y);    
-    box.linearVel = glm::vec3(0.f);
-    box.angularVel = glm::vec3(0.f);
-
-    // Initialize angular momentum
-    initializeL(box);
-
-    // External force
-    Force f {
-        relPosFromWorld(box, glm::vec3(0.3f, 0.5f, 0.25f)),       // Application point in the body referential
-        glm::vec3(1.f,1.f,0.f),
+    field.domain = Domain{
+        glm::vec2(0.f,2.f),
+        glm::vec2(0.f,4.f),
     };
+    field.freedom = glm::vec2(3,6);
+    field.mat.push_back(std::vector<float>(field.freedom.y+2, 0.f));
+    field.mat.push_back({0.f, 6.f, 5.f, 1.f, -1.f, -2.f, -1.f, 0.f});
+    field.mat.push_back({0.f, 4.f, 3.f, 0.f, -1.f, -3.f, -1.f, 0.f});
+    field.mat.push_back({0.f, 3.f, 2.f, -1.f, -2.f, -4.f, -2.f, 0.f});
+    field.mat.push_back(std::vector<float>(field.freedom.y+2, 0.f));
 
-    box.forces = std::vector<Force>();
-    box.forces.push_back(f);
+    explicitDiscr(field, timeStep, diff);
 
+    std::cout << "T[1][3] = " << field.mat[2][4] << std::endl;
+    std::cout << "T[0][3] = " << field.mat[1][4] << std::endl;
+    std::cout << "T[0][5] = " << field.mat[1][6] << std::endl;
 
-    rigidBodySimulation(box, timeStep);
-        
-    
-    glm::vec3 x(-0.3f, -0.5f, -0.25f);
-    glm::vec3 xi = relPosFromWorld(box, x);
-    std::cout << "Position: " << xi[0] << ", " << xi[1] << ", " << xi[2] << std::endl;
-    glm::vec3 vi = worldVelFromRel(box, xi);
-    std::cout << "Velocity: " << vi[0] << ", " << vi[1] << ", " << vi[2] << std::endl;  // C'est pas les bonnes valeurs pour w (angular velocity) et donc pour vi
-    
+}
+
+void Scene1::onDraw(Renderer &renderer) {
+    drawField(renderer, field);
 }

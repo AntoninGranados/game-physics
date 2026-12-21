@@ -1,6 +1,13 @@
 #include "Scene.h"
 #include <random>
 
+struct Particle
+{
+    glm::vec3 position;
+    glm::vec3 velocity;
+    glm::vec4 color;
+    float lifetime;
+};
 
 class Scene0 : public Scene
 {
@@ -17,6 +24,10 @@ class Scene0 : public Scene
     // Limits the number of particles at the same time
     int32_t launch_delay = 8;
     int32_t lastLaunch = 0;
+
+    // List of particles in the scene
+    std::vector<Particle> particles;    // Stores the list of created particles
+    float timeStep = 2.f;
 
     // Methods from Scene
     virtual void onDraw(Renderer &renderer) override;
