@@ -36,8 +36,8 @@ private:
     Domain domain = Domain(Extent2D{{x, y}}, 0.1f);
 
     // Interaction
-    float radius = 0.1f;
-    float temperature = 5.0f;
+    float radius = 0.05f;
+    float temperature = 10.0f;
 };
 
 } // namespace ex3

@@ -88,7 +88,8 @@ void Scene5::onDraw(Renderer& renderer) {
                 float dx = hit.x - (x[0] + (i + 0.5f) * cw);
                 float dy = hit.y - (y[0] + (j + 0.5f) * ch);
                 float dz = hit.z - (z[0] + (k + 0.5f) * cd);
-                if (dx*dx + dy*dy + dz*dz <= radius*radius) domain.setT(i, j, k, temperature);
+                float T = std::exp(-(dx*dx + dy*dy + dz*dz) / (radius * radius)) * temperature;
+                domain.setT(i, j, k, domain.getT(i, j, k) + T);
             }
         }
     }
@@ -127,7 +128,7 @@ void Scene5::onGUI() {
     ImGui::SliderFloat("Hide below |T|", &hideBelow, 0.0f, 4.0f);
 
     ImGui::SeparatorText("Interaction");
-    ImGui::Text("Hold right mouse button to paint");
+    ImGui::Text("Hold RMB to paint temperature");
     ImGui::SliderFloat("Radius", &radius, 0.0f, 2.0f);
     ImGui::SliderFloat("Temperature", &temperature, -8.0f, 8.0f);
 }

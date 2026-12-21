@@ -17,7 +17,7 @@ void Scene4::onDraw(Renderer& renderer) {
     );
 
     ImGuiIO& io = ImGui::GetIO();
-    if (!io.WantCaptureMouse && ImGui::IsMouseDown(ImGuiMouseButton_Left)) {
+    if (!io.WantCaptureMouse && ImGui::IsMouseDown(ImGuiMouseButton_Right)) {
         float mx = (2.0f * io.MousePos.x / io.DisplaySize.x - 1.0f) * ar;
         float my = 1.0f - 2.0f * io.MousePos.y / io.DisplaySize.y;
 
@@ -31,7 +31,8 @@ void Scene4::onDraw(Renderer& renderer) {
             for (int j = 0; j < m; j++) {
                 float dx = (fx - (i + 0.5f)) * cellW;
                 float dy = (fy - (j + 0.5f)) * cellH;
-                if (dx*dx + dy*dy <= radius*radius) domain.setT(i, j, temperature);
+                float T = std::exp(-(dx*dx + dy*dy) / (radius * radius)) * temperature;
+                domain.setT(i, j, domain.getT(i, j) + T);
             }
         }
     }
@@ -66,8 +67,9 @@ void Scene4::onGUI() {
     if (ImGui::Button("Init")) domain.initGrid(n, m, shape);
 
     ImGui::SeparatorText("Interaction");
+    ImGui::Text("Hold RMB to add a gaussian temperature blob");
     ImGui::SliderFloat("Radius", &radius, 0.0f, 2.0f);
-    ImGui::SliderFloat("Temperature", &temperature, -8.0f, 8.0f);
+    ImGui::SliderFloat("Temperature", &temperature, -20.0f, 20.0f);
 }
 
 void Scene4::simulateStep() {
