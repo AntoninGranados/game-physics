@@ -10,7 +10,7 @@ void Scene4::init() {
     pde.initializeTemperature(initialT);
 
     pde.diffusivity = 0.005f;
-    pde.dt = 0.01f;
+    pde.dt = 0.001f;
 }
 
 void Scene4::onDraw(Renderer& renderer) {
@@ -31,8 +31,11 @@ void Scene4::onGUI() {
     ImGui::SliderFloat("Heat on click", &heat, 0.01f, 10.0f, "%.3f", ImGuiSliderFlags_Logarithmic);
     ImGui::Combo("Method", &method, "Explicit\0Implicit\0");
     auto play_pause = ImGui::Button("Play / Pause");
+    auto reload = ImGui::Button("Reload");
     if (play_pause)
         pause = !pause;
+    if (reload)
+        init();
 }
 
 void Scene4::simulateStep() {
