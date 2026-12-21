@@ -54,9 +54,9 @@ void Domain::initGrid(int m_, int n_, int p_, InitializationShape shape) {
                         T[id] = noise(engine) * 8;
                         break;
                     case BLOB: {
-                        float x = dx * (m/2.0 - i);
-                        float y = dy * (n/2.0 - j);
-                        float z = dz * (p/2.0 - k);
+                        float x = dx * (i - (m - 1) * 0.5);
+                        float y = dy * (j - (n - 1) * 0.5);
+                        float z = dz * (k - (p - 1) * 0.5);
 
                         const float sigma = 0.1;
                         T[id] = std::exp(-(x*x + y*y + z*z) / (sigma * sigma)) * 8;
@@ -64,7 +64,7 @@ void Domain::initGrid(int m_, int n_, int p_, InitializationShape shape) {
                     }
                     case SINE: {
                         const float freq = 1.5f;
-                        T[id] = std::sin(dx*i * freq * 2*3.1415926) * 8;
+                        T[id] = std::sin(dx * (i+1) * freq * 2.0 * 3.1415926) * 8;
                         break;
                     }
                 }
