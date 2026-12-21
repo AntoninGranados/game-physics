@@ -1,6 +1,7 @@
 build*/
 imgui.ini
 docs/html
+Scenes/exercise_*
 
 .DS_Store
 .vscode
