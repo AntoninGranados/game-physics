@@ -27,8 +27,8 @@ void PDE::updateT() {
 }
 
 float PDE::singleExplicitEuler(int i, int j) {
-    float dx = width / (T.size() - 2);
-    float dy = height / (T[0].size() - 2);
+    float dx = width / (T.size() - 1);
+    float dy = height / (T[0].size() - 1);
     return dt * diffusivity * ((T[i + 1][j] - 2 * T[i][j] + T[i - 1][j]) / (dx * dx) + (T[i][j + 1] - 2 * T[i][j] + T[i][j - 1]) / (dy * dy)) + T[i][j];
 }
 
@@ -47,8 +47,8 @@ void PDE::explicitEuler() {
 
 void PDE::implicitEuler() {
 
-    float dx = width / (T.size() - 2);
-    float dy = height / (T[0].size() - 2);
+    float dx = width / (T.size() - 1);
+    float dy = height / (T[0].size() - 1);
     int system_size = T.size() * T[0].size();
 
     // sparse matrix using the util/pcgsolver.h files
@@ -103,22 +103,15 @@ void PDE::drawTemperature(Renderer& renderer, float scale) {
     float cube_width = width / (T.size() - 2);
     float cube_length = height / (T[0].size() - 2);
 
-    // find the maximum and minimum temperature
-    float maxT = T[0][0];
-    float minT = T[0][0];
-    for (int i = 0; i < T.size(); i++) {
-        for (int j = 0; j < T[0].size(); j++) {
-            minT = glm::min(minT, T[i][j]);
-            maxT = glm::max(maxT, T[i][j]);
-        }
-    }
-
     // draw each cell of T as a vertical box
     for (int i = 0; i < T.size(); i++) {
         for (int j = 0; j < T[0].size(); j++) {
 
-            float alpha = (T[i][j] - minT) / (maxT - minT);
+            float maxT = 1.0f;
+            float minT = 0.0f;
+
             float cube_height = glm::max(glm::abs(T[i][j]) * scale, 0.01f);
+            float alpha = (glm::min(glm::max(T[i][j], minT), maxT) - minT) / (maxT - minT);
             int sign = T[i][j] >= 0.0f ? 1 : -1;
 
             renderer.drawCube(
@@ -139,7 +132,9 @@ void PDE::addHeat(float x, float y, float heat) {
     int i = (x + (width / 2.0f)) / cube_width + 0.5f;
     int j = (y + (height / 2.0f)) / cube_length + 0.5f;
 
-    T[i][j] += heat;
+    if (i >= 0 && i < T.size() && j >= 0 && j < T[0].size()) {
+        T[i][j] += heat;
+    }
 }
 
 }

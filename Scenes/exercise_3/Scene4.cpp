@@ -9,7 +9,7 @@ void Scene4::init() {
     std::vector<std::vector<float>> initialT(size_x + 2, std::vector<float>(size_y + 2, 0.0f));
     pde.initializeTemperature(initialT);
 
-    pde.diffusivity = 0.1f;
+    pde.diffusivity = 0.005f;
     pde.dt = 0.01f;
 }
 
