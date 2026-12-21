@@ -25,9 +25,9 @@ void Scene5::onDraw(Renderer& renderer) {
 void Scene5::onGUI() {
     ImGui::SliderInt("Size x", &size_x, 1, 100, "%d", 1);
     ImGui::SliderInt("Size y", &size_y, 1, 100, "%d", 1);
+    ImGui::SliderInt("Size z", &size_z, 1, 100, "%d", 1);
     ImGui::SliderFloat("Diffusivity", &pde.diffusivity, 0.001f, 1.0f, "%.3f", ImGuiSliderFlags_Logarithmic);
     ImGui::SliderFloat("DeltaTime", &pde.dt, 0.001f, 0.1f, "%.3f", ImGuiSliderFlags_Logarithmic);
-    ImGui::SliderFloat("Scale", &scale, 0.001f, 1.0f, "%.3f", ImGuiSliderFlags_Logarithmic);
     ImGui::SliderFloat("Heat on click", &heat, 0.01f, 10.0f, "%.3f", ImGuiSliderFlags_Logarithmic);
     ImGui::Combo("Method", &method, "Explicit\0Implicit\0");
     auto play_pause = ImGui::Button("Play / Pause");

@@ -10,7 +10,6 @@ class Scene5 : public Scene {
 
     PDE3D pde;
 
-    float scale = 0.05f;
     float heat = 10.0f;
     int size_x = 16;
     int size_y = 16;
